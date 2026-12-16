@@ -1,0 +1,119 @@
+{
+  "info": {
+    "name": "ServeEase Local Service Booking API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Complete REST API collection for ServeEase (DevNest.code Fullstack Project)"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Auth - Register Customer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Riya Sharma\",\n  \"email\": \"riya@example.com\",\n  \"password\": \"ServeEase@123\",\n  \"role\": \"CUSTOMER\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"aarav.mehta@example.com\",\n  \"password\": \"ServeEase@123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "Services - List & Filter",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/services?category=ELECTRICIAN&q=smart&page=1&limit=20"
+      }
+    },
+    {
+      "name": "Bookings - Create Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"service_id\": \"44444444-4444-4444-4444-444444444401\",\n  \"slot_id\": \"55555555-5555-5555-5555-555555555502\",\n  \"address\": \"412 Maple Ave, Apt 4B\",\n  \"notes\": \"Main breaker tripped twice.\"\n}"
+        },
+        "url": "{{baseUrl}}/api/bookings"
+      }
+    },
+    {
+      "name": "Bookings - Accept (Conflict Guard)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/bookings/:id/accept"
+      }
+    },
+    {
+      "name": "Bookings - Update Status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"status\": \"IN_PROGRESS\", \"note\": \"Technician arrived on site.\" }"
+        },
+        "url": "{{baseUrl}}/api/bookings/:id/status"
+      }
+    },
+    {
+      "name": "Bookings - Post Review (1 per completed job)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"rating\": 5, \"comment\": \"Clean work and arrived on time.\" }"
+        },
+        "url": "{{baseUrl}}/api/bookings/:id/review"
+      }
+    },
+    {
+      "name": "Admin - Approve Provider",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"approval_status\": \"APPROVED\" }"
+        },
+        "url": "{{baseUrl}}/api/admin/providers/:id/approval"
+      }
+    }
+  ]
+}
